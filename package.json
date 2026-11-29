@@ -1,0 +1,40 @@
+{
+  "name": "@absterr/nestkit",
+  "version": "0.1.0",
+  "description": "Scaffold NestJS projects with your own stack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/absterr/nestkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/absterr/nestkit/issues"
+  },
+  "homepage": "https://docs-nestkit.vercel.app",
+  "keywords": [
+    "nestjs",
+    "nest",
+    "scaffold",
+    "cli",
+    "generator",
+    "starter"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^6.0.3"
+  }
+}
