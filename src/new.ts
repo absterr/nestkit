@@ -1,6 +1,6 @@
-import * as p from "@clack/prompts";
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
+import * as p from "@clack/prompts";
 import type { Flags } from "./args.js";
 import { checkCompat } from "./choices/compat.js";
 import { resolvePreset, resolvePrevious } from "./choices/preset.js";
@@ -28,12 +28,12 @@ import {
   insideGitRepo,
   install,
 } from "./scaffold/install.js";
-import { loadSettings, saveSettings, type Settings } from "./settings.js";
+import { loadSettings, type Settings, saveSettings } from "./settings.js";
 import { decide, ensure, fail } from "./ui.js";
 import { resolveNest } from "./versions.js";
 
 async function resolvePackageManager(
-  requested: string | undefined
+  requested: string | undefined,
 ): Promise<PackageManager> {
   const installed = await detectInstalled();
   if (installed.length === 0) fail("No supported package manager found.");
@@ -42,7 +42,7 @@ async function resolvePackageManager(
     const match = installed.find((name) => name === requested);
     if (!match) {
       fail(
-        `"${requested}" is not installed. Available: ${installed.join(", ")}`
+        `"${requested}" is not installed. Available: ${installed.join(", ")}`,
       );
     }
     return match;
@@ -56,13 +56,13 @@ async function resolvePackageManager(
       options: installed.map((value) => ({ value, label: value })),
       initialValue:
         invoked && installed.includes(invoked) ? invoked : installed[0],
-    })
+    }),
   );
 }
 
 export async function runNew(
   flags: Flags,
-  dirArg: string | undefined
+  dirArg: string | undefined,
 ): Promise<void> {
   p.intro("nestkit");
 
@@ -70,7 +70,7 @@ export async function runNew(
   const nest = resolveNest(nestSpec);
   if (!nest) {
     fail(
-      `Unsupported --nest-version "${nestSpec}". Use: latest, previous, 11, 12`
+      `Unsupported --nest-version "${nestSpec}". Use: latest, previous, 11, 12`,
     );
   }
   p.log.info(`NestJS ${nest}${flags["nest-version"] ? "" : " (latest)"}`);
@@ -84,7 +84,7 @@ export async function runNew(
         message: "Project name",
         placeholder: "my-app",
         validate: (v) => (v?.trim() ? undefined : "Required"),
-      })
+      }),
     );
   const target = path.resolve(dir.trim());
   if (existsSync(target) && readdirSync(target).length > 0) {
@@ -109,7 +109,7 @@ export async function runNew(
     moduleSystem,
     e2e,
     unitTests,
-    runners
+    runners,
   );
   const env = await resolveEnv(picked, moduleSystem);
   const agentFiles = await resolveAgentFiles(picked);
@@ -124,7 +124,7 @@ export async function runNew(
     (await decide(
       flags.git,
       flags["skip-git"],
-      "Initialize a git repository?"
+      "Initialize a git repository?",
     ));
   const useInstall = !flags["skip-install"];
 

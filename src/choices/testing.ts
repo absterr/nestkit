@@ -44,7 +44,7 @@ export function runnerInfo(nest: NestMajor, moduleSystem: ModuleSystem) {
     const missing = missingFor(moduleSystem);
     if (missing.length === 0) return undefined;
     const names = new Intl.ListFormat("en").format(
-      missing.map((r) => RUNNER_LABELS[r])
+      missing.map((r) => RUNNER_LABELS[r]),
     );
     // Name the module system only when it changes what is offered
     const sameForBoth = missingFor("cjs").join() === missingFor("esm").join();
@@ -67,7 +67,7 @@ export type RunnerInfo = ReturnType<typeof runnerInfo>;
 
 export async function resolveUnitTests(
   { flags, preset, previous }: Picked,
-  runners: RunnerInfo
+  runners: RunnerInfo,
 ): Promise<UnitTests> {
   if (flags["unit-tests"]) {
     return oneOf("unit-tests", flags["unit-tests"], UNIT_TESTS);
@@ -79,7 +79,7 @@ export async function resolveUnitTests(
       await p.select<UnitTests>({
         message: runners.withNote("Unit tests"),
         options: [...runners.options, { value: "none", label: "None" }],
-      })
+      }),
     );
   }
   return "none";
@@ -104,7 +104,7 @@ export async function resolveE2e({
           { value: "selenium", label: "Selenium" },
           { value: "none", label: "None" },
         ],
-      })
+      }),
     );
   }
   return "none";
@@ -117,7 +117,7 @@ export async function resolveE2eRunner(
   moduleSystem: ModuleSystem,
   e2e: E2e,
   unitTests: UnitTests,
-  runners: RunnerInfo
+  runners: RunnerInfo,
 ): Promise<Runner | undefined> {
   if (!needsRunner(e2e)) return undefined;
 
@@ -144,10 +144,10 @@ export async function resolveE2eRunner(
       await p.select<Runner>({
         message: runners.withNote("Test runner for e2e tests"),
         options: runners.options,
-      })
+      }),
     );
   }
   return fail(
-    `${e2e} needs a test runner. Pass --e2e-runner ${RUNNERS.join("|")}.`
+    `${e2e} needs a test runner. Pass --e2e-runner ${RUNNERS.join("|")}.`,
   );
 }

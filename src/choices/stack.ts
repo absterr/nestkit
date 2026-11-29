@@ -14,7 +14,7 @@ import type { Picked } from "./types.js";
 
 export async function resolveModuleSystem(
   { flags, preset, previous }: Picked,
-  nest: NestMajor
+  nest: NestMajor,
 ): Promise<ModuleSystem> {
   if (flags["module-system"]) {
     return oneOf("module-system", flags["module-system"], MODULE_SYSTEMS);
@@ -41,13 +41,13 @@ export async function resolveModuleSystem(
               : "not officially supported by Nest 11",
         },
       ],
-    })
+    }),
   );
 }
 
 export async function resolveCodeQuality(
   { flags, preset, previous }: Picked,
-  nest: NestMajor
+  nest: NestMajor,
 ): Promise<CodeQuality> {
   if (flags["code-quality"]) {
     return oneOf("code-quality", flags["code-quality"], CODE_QUALITY);
@@ -64,7 +64,7 @@ export async function resolveCodeQuality(
           { value: "oxlint", label: "Oxlint + Prettier" },
           { value: "none", label: "None" },
         ],
-      })
+      }),
     );
   }
   return "none";
@@ -72,7 +72,7 @@ export async function resolveCodeQuality(
 
 export async function resolveEnv(
   { flags, preset, previous }: Picked,
-  moduleSystem: ModuleSystem
+  moduleSystem: ModuleSystem,
 ): Promise<Env> {
   if (flags.env) return oneOf("env", flags.env, ENV);
   if (previous) return previous.env;
@@ -82,7 +82,7 @@ export async function resolveEnv(
     await p.confirm({
       message: "Add environment config with validation?",
       initialValue: true,
-    })
+    }),
   );
   if (!wantsEnv) return "none";
 
@@ -116,7 +116,7 @@ export async function resolveEnv(
           hint: "plain TypeScript, no library",
         },
       ],
-    })
+    }),
   );
 }
 
@@ -133,7 +133,7 @@ export async function resolveAgentFiles({
       await p.confirm({
         message: "Add AGENTS.md and CLAUDE.md for coding agents?",
         initialValue: true,
-      })
+      }),
     );
   }
   return false;

@@ -18,7 +18,7 @@ export function scaffoldProject(
   target: string,
   projectName: string,
   pm: PackageManager,
-  s: Selection
+  s: Selection,
 ): void {
   copyBase(target, projectName, pm);
   for (const overlay of overlaysFor(s)) applyOverlay(overlay, target);

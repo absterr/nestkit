@@ -13,7 +13,7 @@ export function ensure<T>(value: T): Exclude<T, symbol> {
 export function oneOf<T extends string>(
   flag: string,
   value: string,
-  valid: readonly T[]
+  valid: readonly T[],
 ): T {
   const match = valid.find((v) => v === value);
   if (!match) fail(`Invalid --${flag} "${value}". Use: ${valid.join(", ")}`);
@@ -24,7 +24,7 @@ export function oneOf<T extends string>(
 export async function decide(
   yes: boolean | undefined,
   skip: boolean | undefined,
-  message: string
+  message: string,
 ): Promise<boolean> {
   if (skip) return false;
   if (yes || !process.stdin.isTTY) return true;

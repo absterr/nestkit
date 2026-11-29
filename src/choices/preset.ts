@@ -6,7 +6,7 @@ import { ensure, fail, oneOf } from "../ui.js";
 
 export async function resolvePreset(
   flags: Flags,
-  saved: Settings | undefined
+  saved: Settings | undefined,
 ): Promise<Preset> {
   if (flags.preset) return oneOf("preset", flags.preset, PRESETS);
   if (flags["code-quality"] || flags["unit-tests"] || flags.e2e || flags.env) {
@@ -34,13 +34,13 @@ export async function resolvePreset(
           : []),
         { value: "custom", label: "Custom", hint: "choose your tools" },
       ],
-    })
+    }),
   );
 }
 
 export function resolvePrevious(
   preset: Preset,
-  saved: Settings | undefined
+  saved: Settings | undefined,
 ): Settings | undefined {
   if (preset !== "previous") return undefined;
   return (
