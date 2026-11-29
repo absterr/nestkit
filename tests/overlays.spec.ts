@@ -17,8 +17,8 @@ describe("overlaysFor", () => {
           unitTests: "jest",
           e2e: "supertest",
           agentFiles: true,
-        })
-      )
+        }),
+      ),
     ).toEqual([
       "versions/11",
       "code-quality/prettier",
@@ -44,8 +44,8 @@ describe("overlaysFor", () => {
           unitTests: "vitest",
           e2e: "supertest",
           agentFiles: true,
-        })
-      )
+        }),
+      ),
     ).toEqual([
       "versions/12",
       "code-quality/prettier",
@@ -69,8 +69,8 @@ describe("overlaysFor", () => {
           codeQuality: "biome",
           unitTests: "mocha",
           e2e: "supertest",
-        })
-      )
+        }),
+      ),
     ).toEqual([
       "versions/12",
       "code-quality/biome",
@@ -87,7 +87,7 @@ describe("overlaysFor", () => {
 
   test("Selenium without unit tests uses the e2e runner", () => {
     expect(
-      overlaysFor(selection({ e2e: "selenium", e2eRunner: "vitest" }))
+      overlaysFor(selection({ e2e: "selenium", e2eRunner: "vitest" })),
     ).toEqual([
       "versions/12",
       "test-runners/common",

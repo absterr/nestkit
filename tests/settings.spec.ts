@@ -81,7 +81,7 @@ describe("describeSettings", () => {
         e2e: "supertest",
         env: "none",
         agentFiles: true,
-      })
+      }),
     ).toBe("cjs, jest, supertest, agent files");
   });
 });
