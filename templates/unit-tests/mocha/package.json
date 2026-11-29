@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "test": "mocha",
+    "test:cov": "c8 mocha"
+  },
+  "devDependencies": {
+    "c8": "^12.0.0"
+  }
+}
