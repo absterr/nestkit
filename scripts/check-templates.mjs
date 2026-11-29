@@ -68,15 +68,15 @@ const covered = (file) =>
       within(file, u) &&
       !nestedAbs.some(
         (n) =>
-          n !== u && within(file, n) && within(n, u) && !usedAbs.includes(n)
-      )
+          n !== u && within(file, n) && within(n, u) && !usedAbs.includes(n),
+      ),
   );
 const orphans = files(TEMPLATES)
   .filter((f) => !covered(f))
   .map((f) => path.relative(TEMPLATES, f));
 
 const baseFiles = new Set(
-  files(abs("base")).map((f) => path.relative(abs("base"), f))
+  files(abs("base")).map((f) => path.relative(abs("base"), f)),
 );
 const overwrites = [];
 for (const u of usedAbs) {
@@ -93,7 +93,7 @@ for (const u of usedAbs) {
 // A "*" placeholder is only safe if every Nest major has a range for it
 const unresolved = [];
 for (const file of files(TEMPLATES).filter(
-  (f) => path.basename(f) === "package.json"
+  (f) => path.basename(f) === "package.json",
 )) {
   const pkg = JSON.parse(readFileSync(file, "utf8"));
   for (const field of ["dependencies", "devDependencies"]) {
@@ -109,22 +109,22 @@ console.log(`Overlays referenced by the CLI: ${used.size}`);
 console.log(
   missing.length
     ? `\nMISSING (referenced but not on disk):\n  ${missing.sort().join("\n  ")}`
-    : "\nMissing overlays: none"
+    : "\nMissing overlays: none",
 );
 console.log(
   orphans.length
     ? `\nORPHANED (not used by any option):\n  ${orphans.sort().join("\n  ")}`
-    : "\nOrphaned files: none"
+    : "\nOrphaned files: none",
 );
 console.log(
   overwrites.length
     ? `\nOverlays overwriting base files (review):\n  ${[...new Set(overwrites)].sort().join("\n  ")}`
-    : "\nOverwrites of base files: none"
+    : "\nOverwrites of base files: none",
 );
 console.log(
   unresolved.length
     ? `\nUNRESOLVED "*" (no range in RANGES):\n  ${unresolved.join("\n  ")}`
-    : '\nUnresolved "*" placeholders: none'
+    : '\nUnresolved "*" placeholders: none',
 );
 
 process.exit(missing.length || orphans.length || unresolved.length ? 1 : 0);
