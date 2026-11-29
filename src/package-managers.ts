@@ -18,7 +18,7 @@ export async function detectInstalled(): Promise<PackageManager[]> {
       } catch {
         return undefined;
       }
-    })
+    }),
   );
   return results.filter((pm) => pm !== undefined);
 }

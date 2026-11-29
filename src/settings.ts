@@ -3,16 +3,16 @@ import { homedir } from "node:os";
 import path from "node:path";
 import {
   CODE_QUALITY,
-  E2E,
-  ENV,
-  MODULE_SYSTEMS,
-  RUNNERS,
-  UNIT_TESTS,
   type CodeQuality,
+  E2E,
   type E2e,
+  ENV,
   type Env,
+  MODULE_SYSTEMS,
   type ModuleSystem,
+  RUNNERS,
   type Runner,
+  UNIT_TESTS,
   type UnitTests,
 } from "./options.js";
 
@@ -30,7 +30,7 @@ const FILE = path.join(homedir(), ".nestkit", "settings.json");
 
 const isOneOf = <T extends string>(
   list: readonly T[],
-  value: unknown
+  value: unknown,
 ): value is T => list.some((item) => item === value);
 
 // Undefined when nothing is saved or the file is unreadable or out of date

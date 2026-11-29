@@ -76,7 +76,7 @@ export function overlaysFor(s: {
     overlays.push(
       "e2e-tests/supertest",
       supertestVariant(runner),
-      e2eConfig(runner, s.moduleSystem)
+      e2eConfig(runner, s.moduleSystem),
     );
   }
   if (s.e2e === "selenium" && runner) {
@@ -84,7 +84,7 @@ export function overlaysFor(s: {
       "e2e-tests/e2e-scripts",
       "e2e-tests/selenium",
       seleniumVariant(runner),
-      e2eConfig(runner, s.moduleSystem)
+      e2eConfig(runner, s.moduleSystem),
     );
   }
   if (s.e2e === "playwright" || s.e2e === "cypress") {

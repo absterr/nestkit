@@ -13,7 +13,7 @@ export const needsRunner = (e2e: E2e) =>
 // Runners that work for a Nest version and module system
 export function runnersFor(
   nest: NestMajor,
-  moduleSystem: ModuleSystem
+  moduleSystem: ModuleSystem,
 ): Runner[] {
   return nest === "11" && moduleSystem === "cjs"
     ? [...RUNNERS]
@@ -23,7 +23,7 @@ export function runnersFor(
 // Runner that gets the "recommended" hint in prompts
 export const recommendedRunner = (
   nest: NestMajor,
-  moduleSystem: ModuleSystem
+  moduleSystem: ModuleSystem,
 ): Runner => (nest === "11" && moduleSystem === "cjs" ? "jest" : "vitest");
 
 // What nest new picks for each Nest version
