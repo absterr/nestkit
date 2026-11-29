@@ -17,9 +17,11 @@ bun run build            # tsc
 bun run check            # biome check
 bun run check:fix        # biome check --write
 bun run check:templates  # needs a fresh build first
+bun run test             # vitest run
+bun run test:watch       # vitest
 ```
 
-There are no automated tests yet. Verify changes by scaffolding a project (see CONTRIBUTING.md).
+Tests live in `tests/` (Vitest, `*.spec.ts`) and cover the availability rules, overlay selection and settings storage. Prompts and generated projects are not covered, so also scaffold a project by hand to verify changes (see CONTRIBUTING.md).
 
 ## Layout
 
@@ -39,6 +41,8 @@ src/
   scaffold/         file generation, package.json edits, install, git
 templates/          overlays, see CONTRIBUTING.md
 scripts/            check-templates.mjs
+tests/              Vitest specs
+vitest.config.ts    limits Vitest to tests/
 ```
 
 ## Behavior freeze

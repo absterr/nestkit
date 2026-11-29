@@ -19,13 +19,15 @@ bun run build
 | `bun run dev`             | `tsc --watch`                               |
 | `bun run check`           | Lint, format check and import order (Biome) |
 | `bun run check:fix`       | Same, with fixes applied                    |
+| `bun run test`            | Run the Vitest suite                        |
+| `bun run test:watch`      | Run Vitest in watch mode                    |
 | `bun run check:templates` | Verify the templates (run `build` first)    |
 
 `templates/` is excluded from Biome. Its files are scaffold output with their own formatting.
 
 ## Trying your changes
 
-There are no automated tests yet. Scaffold a project and look at the result:
+`bun run test` covers the availability rules, overlay selection and settings storage. It does not cover prompts or generated projects, so also scaffold one and look at the result:
 
 ```bash
 bun run build
@@ -59,8 +61,9 @@ See [AGENTS.md](AGENTS.md#layout) for the `src/` layout. Templates are organized
 4. Add the flag to `src/args.ts` (and `USAGE`), a resolver in `src/choices/`, and the call in `src/new.ts` at the right point in the prompt order.
 5. If it is saved for the `previous` preset, update `src/settings.ts`.
 6. If it adds a dependency with an install script, update `BUILD_SCRIPT_PACKAGES`.
-7. Run `bun run build && bun run check:templates`. It fails on missing overlays, orphaned files and unresolved `"*"` placeholders.
-8. Update the docs site and the README.
+7. Update the tests in `tests/` if you changed rules or overlays. The overlay tests assert exact lists on purpose, since overlay order decides which file wins.
+8. Run `bun run build && bun run check:templates`. It fails on missing overlays, orphaned files and unresolved `"*"` placeholders.
+9. Update the docs site and the README.
 
 ## Commit messages
 
@@ -80,6 +83,7 @@ See [AGENTS.md](AGENTS.md#layout) for the `src/` layout. Templates are organized
 Before opening one:
 
 - [ ] `bun run check` passes
+- [ ] `bun run test` passes
 - [ ] `bun run build && bun run check:templates` passes
 - [ ] You scaffolded a project with your change and it builds
 - [ ] Flags, prompt order, presets, the settings file and the availability matrix are unchanged, or the change is called out and the docs are updated
