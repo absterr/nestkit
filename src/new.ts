@@ -22,6 +22,7 @@ import {
   invokedBy,
   type PackageManager,
 } from "./package-managers.js";
+import { plannedFiles } from "./scaffold/files.js";
 import { scaffoldProject } from "./scaffold/generate.js";
 import {
   gitInstalled,
@@ -132,13 +133,15 @@ export async function runNew(
   };
 
   if (flags["dry-run"]) {
+    const files = plannedFiles(overlaysFor(selection));
     p.log.info(
       [
         `Target: ${target}`,
-        `Package manager: ${pm}`,
+        `NestJS ${nest}, ${pm}`,
         `Choices: ${describeSettings(selection)}`,
-        "Overlays, in order:",
-        ...["base", ...overlaysFor(selection)].map((o) => `  ${o}`),
+        "",
+        `Files (${files.length}):`,
+        ...files.map((f) => `  ${f}`),
       ].join("\n"),
     );
     p.outro("Dry run, nothing was written.");

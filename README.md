@@ -83,7 +83,7 @@ With no flags and no terminal, nestkit uses the Base preset. Passing `--code-qua
 | `--agent-files`, `--skip-agent-files` | Add or skip `AGENTS.md` and `CLAUDE.md`                                                   |
 | `--git`, `--skip-git`                 | Initialize a git repository or not                                                        |
 | `--skip-install`                      | Do not install dependencies                                                               |
-| `--dry-run`                           | Show the choices and overlays without writing anything                                    |
+| `--dry-run`                           | Preview the files that would be created without writing them                              |
 
 ## Contributing
 
