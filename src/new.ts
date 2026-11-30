@@ -16,6 +16,7 @@ import {
   resolveUnitTests,
   runnerInfo,
 } from "./choices/testing.js";
+import { overlaysFor } from "./overlays.js";
 import {
   detectInstalled,
   invokedBy,
@@ -28,7 +29,12 @@ import {
   insideGitRepo,
   install,
 } from "./scaffold/install.js";
-import { loadSettings, type Settings, saveSettings } from "./settings.js";
+import {
+  describeSettings,
+  loadSettings,
+  type Settings,
+  saveSettings,
+} from "./settings.js";
 import { decide, ensure, fail } from "./ui.js";
 import { resolveNest } from "./versions.js";
 
@@ -114,6 +120,31 @@ export async function runNew(
   const env = await resolveEnv(picked, moduleSystem);
   const agentFiles = await resolveAgentFiles(picked);
 
+  const selection = {
+    nest,
+    moduleSystem,
+    codeQuality,
+    unitTests,
+    e2e,
+    e2eRunner,
+    env,
+    agentFiles,
+  };
+
+  if (flags["dry-run"]) {
+    p.log.info(
+      [
+        `Target: ${target}`,
+        `Package manager: ${pm}`,
+        `Choices: ${describeSettings(selection)}`,
+        "Overlays, in order:",
+        ...["base", ...overlaysFor(selection)].map((o) => `  ${o}`),
+      ].join("\n"),
+    );
+    p.outro("Dry run, nothing was written.");
+    return;
+  }
+
   const hasGit = gitInstalled();
   if (!hasGit && !flags["skip-git"]) {
     p.log.warn("git not found, skipping repository setup.");
@@ -129,16 +160,7 @@ export async function runNew(
   const useInstall = !flags["skip-install"];
 
   const projectName = path.basename(target).toLowerCase().replace(/\s+/g, "-");
-  scaffoldProject(target, projectName, pm, {
-    nest,
-    moduleSystem,
-    codeQuality,
-    unitTests,
-    e2e,
-    e2eRunner,
-    env,
-    agentFiles,
-  });
+  scaffoldProject(target, projectName, pm, selection);
 
   if (preset === "custom") {
     const settings: Settings = {

@@ -10,7 +10,7 @@ Scaffold NestJS projects with the stack you choose, in the spirit of `create-nex
 ## Requirements
 
 - Node.js 22.12 or later
-- npm, pnpm, yarn or bun (nestkit detects what is installed). Yarn has not been tested yet.
+- npm, pnpm, yarn or bun (nestkit detects what is installed).
 
 ## Quick start
 
@@ -83,6 +83,7 @@ With no flags and no terminal, nestkit uses the Base preset. Passing `--code-qua
 | `--agent-files`, `--skip-agent-files` | Add or skip `AGENTS.md` and `CLAUDE.md`                                                   |
 | `--git`, `--skip-git`                 | Initialize a git repository or not                                                        |
 | `--skip-install`                      | Do not install dependencies                                                               |
+| `--dry-run`                           | Show the choices and overlays without writing anything                                    |
 
 ## Contributing
 

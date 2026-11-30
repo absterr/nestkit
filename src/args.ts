@@ -14,6 +14,7 @@ export const USAGE = [
   "[--agent-files|--skip-agent-files]",
   "[--git|--skip-git]",
   "[--skip-install]",
+  "[--dry-run]",
 ].join(" ");
 
 export function parseCli() {
@@ -34,6 +35,7 @@ export function parseCli() {
       git: { type: "boolean" },
       "skip-git": { type: "boolean" },
       "skip-install": { type: "boolean" },
+      "dry-run": { type: "boolean" },
     },
   });
 }
